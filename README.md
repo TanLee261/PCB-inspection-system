@@ -38,17 +38,17 @@ Phần nghiên cứu so sánh hai checkpoint trên cùng bộ dữ liệu và te
 
 ### 1. Tải mã nguồn và hai checkpoint
 
-Checkpoint không lưu trong Git. [Release `v1.0-models`](https://github.com/TanLee261/PCB-inspection-system/releases/tag/v1.0-models) chứa B0 và B1; tải chúng về đúng đường dẫn mà backend kiểm tra SHA256:
+Checkpoint không lưu trong Git. [Release `v1.0-models`](https://github.com/TanLee261/PCB-inspection-system/releases/tag/v1.0-models) chứa B0 và B1 (đảm bảo bản `B1_yolov8s_p2.pt` trên Release khớp SHA256 `980c5b38...` trong `configs/threshold_yolov8s.yaml`); tải chúng về đúng đường dẫn mà backend kiểm tra SHA256:
 
 ```bash
 git clone https://github.com/TanLee261/PCB-inspection-system.git
 cd PCB-inspection-system
 
-mkdir -p runs/B0_yolov8s_100ep_batch16/weights runs/B1_yolov8s_p2_100ep/weights
+mkdir -p runs/B0_yolov8s_100ep_batch16/weights runs/B1_yolov8s_p2_100ep_batch16/weights
 curl -fL https://github.com/TanLee261/PCB-inspection-system/releases/download/v1.0-models/B0_yolov8s.pt \
   -o runs/B0_yolov8s_100ep_batch16/weights/best.pt
 curl -fL https://github.com/TanLee261/PCB-inspection-system/releases/download/v1.0-models/B1_yolov8s_p2.pt \
-  -o runs/B1_yolov8s_p2_100ep/weights/best.pt
+  -o runs/B1_yolov8s_p2_100ep_batch16/weights/best.pt
 ```
 
 ### 2. Chạy bằng Docker Compose
@@ -97,7 +97,7 @@ Vite chuyển tiếp `/api` đến FastAPI. Backend mặc định dùng CPU; có
 | **B0** (mặc định) | YOLOv8s | 0.25 | 0.25 |
 | **B1** | YOLOv8s-P2 | 0.25 | 0.25 |
 | **B2** | YOLOv8s | 0.02 | 0.58 |
-| **Proposed** | YOLOv8s-P2 | 0.01 | 0.57 |
+| **Proposed** | YOLOv8s-P2 | 0.02 | 0.70 |
 
 Sáu lớp được phát hiện: `Missing_hole`, `Mouse_bite`, `Open_circuit`, `Short`, `Spur`, `Spurious_copper`. Hệ thống lấy candidate với `conf=0.001`, đầu vào `1024`, NMS IoU `0.7`, sau đó áp dụng ngưỡng tương ứng. Cấu hình và hash checkpoint được khóa trong [`configs/threshold_yolov8s.yaml`](configs/threshold_yolov8s.yaml). **B1 là thay đổi kiến trúc P2, không phải tiling/SAHI.**
 
@@ -107,12 +107,12 @@ Số liệu chất lượng trên **480 ảnh test / 2.424 ground-truth box** c�
 
 | Cấu hình | mAP@0.5:0.95 ↑ | F2 ↑ | Recall lỗi nhỏ ↑ | End-to-end median ↓ |
 |---|---:|---:|---:|---:|
-| B0 | **0.4222** | **0.8925** | **0.9548** | **85.10 ms** |
-| B1 | 0.3999 | 0.8831 | 0.9289 | 99.97 ms |
-| B2 | **0.4222** | 0.8486 | 0.9329 | 85.02 ms |
-| Proposed | 0.3999 | 0.8449 | 0.9087 | 99.89 ms |
+| B0 | **0.4222** | **0.8925** | **0.9548** | 80.70 ms |
+| B1 | 0.4083 | 0.8808 | 0.9400 | 97.01 ms |
+| B2 | **0.4222** | 0.8486 | 0.9329 | **80.62 ms** |
+| Proposed | 0.4083 | 0.8658 | 0.9096 | 96.94 ms |
 
-Trong phép đánh giá này, P2 **không cải thiện nhất quán** Recall lỗi nhỏ hoặc F2 so với B0; Proposed cũng không vượt B0 trên các chỉ số chính. Test không có ground truth thuộc bin `large`. Xem [bảng metric gốc](evaluation/B0_B1_yolov8s/week10_primary_metrics.csv), [phân tích FP/FN](evaluation/analysis/error_analysis_report.md) và [báo cáo chất lượng–tốc độ](evaluation/latency/quality_speed_report.md) để biết giao thức và giới hạn diễn giải.
+Trong phép đánh giá này, P2 **không cải thiện nhất quán** Recall lỗi nhỏ hoặc F2 so với B0; Proposed tăng Precision (`0.7490`) và Critical Recall (`0.9641`) so với B1 (`0.7126` / `0.9493`), nhưng không vượt B0 trên các chỉ số tổng hợp chính. Test không có ground truth thuộc bin `large`. Xem [bảng metric gốc](evaluation/B0_B1_yolov8s_week10/week10_primary_metrics.csv), [phân tích FP/FN](evaluation/analysis/error_analysis_report.md) và [báo cáo chất lượng–tốc độ](evaluation/latency/quality_speed_report.md) để biết giao thức và giới hạn diễn giải.
 
 ## Tài liệu và cấu trúc dự án
 
