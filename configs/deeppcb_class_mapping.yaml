@@ -1,0 +1,59 @@
+version: 1
+evaluation_type: external_zero_shot
+source_dataset: DeepPCB
+target_dataset: PKU-Market-PCB
+source_annotation_format: "x1 y1 x2 y2 class_id (absolute pixels, one-based class IDs)"
+target_annotation_format: "class_id x_center y_center width height (normalized YOLO)"
+fine_tuning: false
+threshold_reselection: false
+image_size: [640, 640]
+
+class_mapping:
+  1:
+    source_name: open
+    target_name: Open_circuit
+    target_id: 2
+    evaluate: true
+  2:
+    source_name: short
+    target_name: Short
+    target_id: 3
+    evaluate: true
+  3:
+    source_name: mousebite
+    target_name: Mouse_bite
+    target_id: 1
+    evaluate: true
+  4:
+    source_name: spur
+    target_name: Spur
+    target_id: 4
+    evaluate: true
+  5:
+    source_name: copper
+    target_name: Spurious_copper
+    target_id: 5
+    evaluate: true
+  6:
+    source_name: pin-hole
+    target_name: null
+    target_id: null
+    evaluate: false
+    handling: ignore_region
+
+excluded_target_classes:
+  - target_id: 0
+    target_name: Missing_hole
+    reason: DeepPCB has no semantically equivalent class
+
+external_protocol:
+  source_split: provided_preprocessed_test
+  source_variant_note: "Provided DeepPCB derivative: 640x640 near-binary images with train/valid/test folders; no original template/test image pairs are present"
+  expected_images: 150
+  evaluated_target_ids: [1, 2, 3, 4, 5]
+  ignored_source_ids: [6]
+  ignore_overlap_iou: 0.5
+  size_bins_reference: COCO area projected to 640x640
+  small: "area_640 < 32^2"
+  medium: "32^2 <= area_640 <= 96^2"
+  large: "area_640 > 96^2"

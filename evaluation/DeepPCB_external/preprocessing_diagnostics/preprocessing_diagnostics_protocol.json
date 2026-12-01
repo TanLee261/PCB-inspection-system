@@ -1,0 +1,34 @@
+{
+  "purpose": "diagnostic only; not model or preprocessing selection",
+  "model": "B0 YOLOv8s",
+  "fine_tuning": false,
+  "threshold_reselection": false,
+  "variants": [
+    {
+      "id": "D0",
+      "operation": "original",
+      "imgsz": 1024
+    },
+    {
+      "id": "D1",
+      "operation": "original",
+      "imgsz": 640
+    },
+    {
+      "id": "D2",
+      "operation": "original",
+      "imgsz": 512
+    },
+    {
+      "id": "D3",
+      "operation": "invert",
+      "imgsz": 1024
+    },
+    {
+      "id": "D4",
+      "operation": "gaussian_blur_1.2",
+      "imgsz": 1024
+    }
+  ],
+  "must_report_all": true
+}

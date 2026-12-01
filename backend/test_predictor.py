@@ -29,7 +29,7 @@ class DetectorStub:
             "profiles": [
                 {"id": key, "critical_confidence": tc, "regular_confidence": tr, "ready": True}
                 for key, tc, tr in (("B0", .25, .25), ("B1", .25, .25),
-                                    ("B2", .02, .58), ("Proposed", .01, .57))
+                                    ("B2", .02, .58), ("Proposed", .02, .70))
             ],
         }
 
@@ -139,7 +139,7 @@ def test_model_info_returns_expected_metadata(client):
     assert data["imgsz"] == 1024
     assert data["candidate_confidence"] == 0.001
     assert len(data["profiles"]) == 4
-    assert next(profile for profile in data["profiles"] if profile["id"] == "Proposed")["critical_confidence"] == 0.01
+    assert next(profile for profile in data["profiles"] if profile["id"] == "Proposed")["critical_confidence"] == 0.02
     assert data["nms_iou"] == 0.7
 
 
@@ -148,7 +148,7 @@ def test_locked_profile_thresholds(monkeypatch):
     model = Predictor()
     assert model.thresholds("B0") == model.thresholds("B1") == (.25, .25)
     assert model.thresholds("B2") == (.02, .58)
-    assert model.thresholds("Proposed") == (.01, .57)
+    assert model.thresholds("Proposed") == (.02, .7)
     assert model.confidence == .001
     assert model.status()["models"]["B0"]["ready"] is True
     assert model.status()["models"]["B1"]["ready"] is True
@@ -178,7 +178,7 @@ def test_actual_predictor_filters_by_locked_class_thresholds(monkeypatch):
             boxes = [
                 SimpleNamespace(cls=tensor([cid]), conf=tensor([score]),
                                 xyxy=tensor([[1, 1, 12, 12]]))
-                for cid, score in ((0, .55), (0, .60), (2, .015), (3, .009))
+                for cid, score in ((0, .55), (0, .60), (0, .72), (2, .015), (2, .025), (3, .009))
             ]
             return [SimpleNamespace(boxes=boxes)]
 
@@ -189,8 +189,8 @@ def test_actual_predictor_filters_by_locked_class_thresholds(monkeypatch):
 
     monkeypatch.setattr(model, "_get_model", fake_get_model)
     image = Image.new("RGB", (32, 32))
-    for profile, expected in (("B0", [0, 0]), ("B1", [0, 0]),
-                              ("B2", [0]), ("Proposed", [0, 2])):
+    for profile, expected in (("B0", [0, 0, 0]), ("B1", [0, 0, 0]),
+                              ("B2", [0, 0, 2]), ("Proposed", [0, 2])):
         annotated, detections, info = model.predict(image, profile)
         assert [d["class_id"] for d in detections] == expected
         assert annotated.startswith(b"\xff\xd8")

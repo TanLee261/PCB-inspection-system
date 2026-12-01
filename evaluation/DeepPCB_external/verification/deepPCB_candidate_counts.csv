@@ -1,0 +1,3 @@
+model,images,candidate_total,candidate_mean,candidate_median,images_zero_candidate,boxes_ge_0.001,boxes_ge_0.01,boxes_ge_0.25,out_of_scope_missing_hole
+B0,150,1327,8.846666666666666,3.0,17,1327,576,182,838
+B1,150,228,1.52,0.0,87,228,103,6,223

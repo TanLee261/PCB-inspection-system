@@ -2,7 +2,7 @@ version: 1
 experiment_family: YOLOv8s
 selected_on: validation
 test_not_used_for_threshold: true
-locked_at_utc: '2026-10-23T04:00:23.598529+00:00'
+locked_at_utc: '2026-12-01T03:20:40.238047+00:00'
 selection_rule:
   name: constrained_dual_threshold_max_f2
   beta: 2.0
@@ -36,7 +36,7 @@ board_metrics:
 validation_split: data/splits/val.txt
 validation_split_sha256: 1763fb6be3f9a52bdec47fd95ee008a99c61957c2d65309ed9e52268f6d87eaa
 sweep_csv: evaluation/B0_B1_yolov8s_threshold/dual_threshold_sweep.csv
-sweep_csv_sha256: 82345df9b6a6ee7c4592de562f5a69ebe30a7f620a1609fbf6ae07aa8c30d3f0
+sweep_csv_sha256: 76fac631ccb2961951cfca809d2ee6145009501b4a384d6c64fe6c1e9a94a53e
 models:
   B0:
     model: B0 (YOLOv8s)
@@ -54,15 +54,15 @@ models:
     validation_board_fa: N/A
   B1:
     model: B1 (YOLOv8s-P2)
-    checkpoint: runs/B1_yolov8s_p2_100ep/weights/best.pt
-    checkpoint_sha256: 3b6d9284dba3fb9bc1475ea76f13caa63a45aa02a31b18dc29e35452d5158a80
-    tau_critical: 0.01
-    tau_regular: 0.57
-    validation_F2: 0.7792973355340722
-    validation_precision: 0.5596951735817104
-    validation_recall: 0.8640522875816994
-    validation_critical_recall: 0.9558823529411765
+    checkpoint: runs/B1_yolov8s_p2_100ep_batch16/weights/best.pt
+    checkpoint_sha256: 980c5b381dbc67ed574d366f10070b69f49794130059faf5ea1fe0d9f3eaa909
+    tau_critical: 0.02
+    tau_regular: 0.7
+    validation_F2: 0.7677913572305712
+    validation_precision: 0.5402180621271343
+    validation_recall: 0.8581699346405228
+    validation_critical_recall: 0.9529411764705882
     validation_recall_open_circuit: 0.9427480916030534
-    validation_recall_short: 0.969758064516129
+    validation_recall_short: 0.9637096774193549
     validation_board_fr: 0.0
     validation_board_fa: N/A

@@ -64,3 +64,7 @@ evaluation/analysis/test_image_paths.txt
 .DS_Store
 .vscode/
 .idea/
+
+# Local AI temp dirs
+.claude/
+.codex_tmp/

@@ -87,3 +87,24 @@ Size bins COCO tại imgsz=640: area_640 = (area_box / area_image) * 640^2, gi�
 - Có 124/9,025 cặp khả thi cho B0 và 72/9,025 cho B1. Validation không có ảnh sạch, vì vậy Board-FA là N/A, không phải 0. Board-FR ở đây theo quy ước dự án: ảnh có lỗi nhưng bị dự đoán PASS.
 - Cấu hình riêng: `configs/threshold_yolov8s.yaml`; notebook tái lập: `scripts/21_threshold_sweep_B0_B1_yolov8s.ipynb`; sweep: `evaluation/B0_B1_yolov8s_threshold/dual_threshold_sweep.csv` (SHA256 `82345df9b6a6ee7c4592de562f5a69ebe30a7f620a1609fbf6ae07aa8c30d3f0`).
 - Chỉ số trên là kết quả chọn threshold trên validation; không dùng để kết luận hiệu năng cuối trên test. B0 test đã được đánh giá trước đó, không điều chỉnh threshold dựa vào kết quả đó.
+
+## External zero-shot test — DeepPCB preprocessed variant (2026-11-05)
+
+- Phạm vi: đánh giá zero-shot, không fine-tune và không chọn lại threshold. Dùng đúng checkpoint B0 YOLOv8s/B1 YOLOv8s-P2 và threshold đã khóa trong `configs/threshold_yolov8s.yaml`.
+- Dữ liệu được cung cấp là biến thể DeepPCB đã tiền xử lý thành ảnh gần nhị phân 640x640, chia sẵn train/valid/test; cây dữ liệu không có cặp template/test gốc. Vì vậy kết quả chỉ đại diện cho biến thể này, không được gọi là protocol raw/official DeepPCB.
+- External test dùng 150 ảnh trong thư mục test, gồm 984 box: 848 box thuộc 5 lớp giao nhau và 136 box `pin-hole` ngoài label space PKU. `Missing_hole` không có lớp tương đương và bị loại khỏi metric.
+- Ánh xạ: `open -> Open_circuit`, `short -> Short`, `mousebite -> Mouse_bite`, `spur -> Spur`, `copper -> Spurious_copper`. Detection chưa match GT nhưng chồng `pin-hole` với IoU >= 0.5 được ignore, không tính FP.
+- Audit không phát hiện box rỗng, vượt biên, class ID sai, ảnh thiếu nhãn hoặc nhãn thiếu ảnh. Size bins theo COCO quy đổi 640: 325 small, 659 medium, 0 large; Recall large phải báo N/A.
+- Kết quả zero-shot gần bằng 0 cho cả hai checkpoint: B0 mAP50 = 0.000028, mAP50:0.95 = 0.000008; B1 mAP50 = 0, mAP50:0.95 = 0. Fixed-threshold Recall của B0/B1/B2/Proposed đều bằng 0 trên 5 lớp chung.
+- Kiểm tra trực quan cho thấy annotation bám đúng vùng lỗi. Mẫu PKU có nền màu/texture phong phú, trong khi biến thể DeepPCB gần nhị phân; kiểm tra 12 ảnh cho thấy B0 chỉ có ít detection thuộc lớp 1/4 (cùng nhiều dự đoán Missing_hole ngoài phạm vi), B1 chủ yếu dự đoán Missing_hole confidence thấp. Kết quả được diễn giải là domain shift cực mạnh trên biến thể đã tiền xử lý, không phải bằng chứng P2/threshold tổng quát hóa tốt.
+- Các notebook thử nghiệm ban đầu 20–23 đã được xóa sau khi phát hiện cần kiểm chứng zero-Recall; artifact ban đầu vẫn lưu tại `evaluation/DeepPCB_external/` để truy vết, manifest tại `data/processed/DeepPCB/external_manifest.json`.
+
+## Kiểm chứng external zero-Recall (2026-11-05)
+
+- Bốn notebook external cũ `scripts/20`–`23` đã được thay bằng quy trình kiểm chứng: `24_verify_deepPCB_zero_recall.ipynb`, `25_measure_PKU_DeepPCB_domain_gap.ipynb`, `26_deepPCB_preprocessing_diagnostics.ipynb`.
+- Positive control dùng cùng matching trên 50 ảnh PKU test đạt class-aware Recall@0.5 = 0.904 tại conf 0.001 và 0.880 tại conf 0.25. Vì vậy zero-Recall DeepPCB không phải do lỗi cơ bản ở hệ tọa độ hoặc matching.
+- Trên đủ 150 ảnh DeepPCB tại conf 0.001: B0 sinh 1,327 candidate (8.85/ảnh), B1 sinh 228 candidate (1.52/ảnh). B0 có 838/1,327 candidate và B1 có 223/228 candidate bị phân loại thành `Missing_hole`, lớp ngoài label space chung.
+- Class-agnostic Recall của B0: 0.179 tại IoU 0.3 và 0.131 tại IoU 0.5. B1: 0.0448 tại IoU 0.3 và 0.0071 tại IoU 0.5. Model đôi lúc định vị gần vùng lỗi, nhưng thất bại chủ yếu ở biểu diễn/phân loại; P2 phản ứng yếu hơn rõ rệt trên miền ảnh này.
+- Khoảng cách miền tại input 1024: median box DeepPCB khoảng 57.6 x 52.8 px, PKU khoảng 33.7 x 32.8 px; median area 3,031 so với 1,083 px². DeepPCB có kênh RGB giống nhau và một mức xám trội chiếm khoảng 64.6% pixel, PKU có channel gap median 62.3 và mức xám trội chỉ khoảng 4.2%.
+- Preprocessing diagnostics được khai báo trước và báo cáo đủ: D0 original@1024, D1 original@640, D2 original@512, D3 invert@1024, D4 Gaussian blur 1.2@1024. Class-aware Recall@0.5/conf 0.25 vẫn bằng 0 cho D0/D1/D2/D4; D3 đạt 0.0035. Blur tăng class-agnostic Recall@0.5 từ 0.131 lên 0.166 nhưng không giải quyết phân loại.
+- Kết luận được phép: B0/B1 huấn luyện trên PKU màu không tổng quát hóa zero-shot sang biến thể DeepPCB gần nhị phân này. Không kết luận chung cho raw DeepPCB, không thay kết quả chính bằng biến thể preprocessing tốt nhất và không tái chọn threshold.

@@ -1,6 +1,6 @@
-# Baseline B0 tối ưu — YOLO11s, imgsz=1024, AdamW, Cosine LR, chống rò rỉ dữ liệu.
-experiment_name: B0_yolo11
-model: yolo11s.pt
+# Baseline B0 tối ưu — YOLOv8s, imgsz=1024, AdamW, Cosine LR, chống rò rỉ dữ liệu.
+experiment_name: B0_yolov8s
+model: yolov8s.pt
 data: data/data.yaml
 imgsz: 1024
 epochs: 100

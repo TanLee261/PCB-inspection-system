@@ -1,0 +1,87 @@
+{
+  "run_name": "B1_yolov8s_p2_100ep_batch16",
+  "architecture": "YOLOv8s-P2 (4 detection scales: stride 4, 8, 16, 32)",
+  "model_yaml": "yolov8s-p2.yaml",
+  "base_weights": "yolov8s.pt",
+  "imgsz": 1024,
+  "epochs": 100,
+  "batch": 16,
+  "patience": 100,
+  "optimizer": "AdamW",
+  "seed": 42,
+  "device": [
+    0,
+    1
+  ],
+  "trained_at": "2026-11-30T08:49:54.658226+00:00",
+  "elapsed_min": 300.41,
+  "dataset": "PKU-Market-PCB",
+  "split_train_n": 2416,
+  "split_val_n": 608,
+  "anchors_total": 87040,
+  "gflops": 37.0,
+  "params": 10638536,
+  "gpu": "Tesla T4, 15360 MiB, 5343 MiB\nTesla T4, 15360 MiB, 3 MiB",
+  "metrics_val": {
+    "mAP50": 0.8987,
+    "mAP50_95": 0.4175,
+    "precision": 0.823,
+    "recall": 0.8381
+  },
+  "metrics_by_class": [
+    {
+      "class_id": 0,
+      "class_name": "Missing_hole",
+      "precision": 0.2186,
+      "recall": 0.9488,
+      "f1": 0.3554,
+      "mAP50": 0.8529,
+      "mAP50-95": 0.4659
+    },
+    {
+      "class_id": 1,
+      "class_name": "Mouse_bite",
+      "precision": 0.9529,
+      "recall": 0.884,
+      "f1": 0.9172,
+      "mAP50": 0.9272,
+      "mAP50-95": 0.4179
+    },
+    {
+      "class_id": 2,
+      "class_name": "Open_circuit",
+      "precision": 0.9594,
+      "recall": 0.8836,
+      "f1": 0.9199,
+      "mAP50": 0.9393,
+      "mAP50-95": 0.4655
+    },
+    {
+      "class_id": 3,
+      "class_name": "Short",
+      "precision": 0.972,
+      "recall": 0.8413,
+      "f1": 0.9019,
+      "mAP50": 0.9535,
+      "mAP50-95": 0.4029
+    },
+    {
+      "class_id": 4,
+      "class_name": "Spur",
+      "precision": 0.9712,
+      "recall": 0.606,
+      "f1": 0.7463,
+      "mAP50": 0.81,
+      "mAP50-95": 0.3375
+    },
+    {
+      "class_id": 5,
+      "class_name": "Spurious_copper",
+      "precision": 0.8638,
+      "recall": 0.8646,
+      "f1": 0.8642,
+      "mAP50": 0.9091,
+      "mAP50-95": 0.4152
+    }
+  ]
+}

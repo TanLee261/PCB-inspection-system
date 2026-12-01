@@ -14,7 +14,7 @@ Bundle bao gồm:
   - data/splits/train.txt
   - data/data.yaml
   - runs/B0_yolov8s_100ep_batch16/weights/best.pt (Checkpoint B0 đã khóa hash)
-  - runs/B1_yolov8s_p2_100ep/weights/best.pt (Checkpoint B1-P2 đã khóa hash)
+  - runs/B1_yolov8s_p2_100ep_batch16/weights/best.pt (Checkpoint B1-P2 đọc theo configs/threshold_yolov8s.yaml)
   - evaluation/B0_yolov8s/test_eval_split.txt (Dùng để verify tính toàn vẹn test split)
   - evaluation/B0_yolov8s/test_metrics.json (Artifact B0 trước đó)
   - split_info.json (MD5 & SHA256 checksums)
@@ -29,15 +29,21 @@ Output:
 
 import hashlib
 import json
-import shutil
 import zipfile
 from pathlib import Path
+import yaml
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 BUNDLE_NAME = "pcb_compare_yolov8s_bundle"
 DIST_DIR = PROJECT_ROOT / "dist"
 OUT_ZIP = DIST_DIR / f"{BUNDLE_NAME}.zip"
+
+thresh_cfg = yaml.safe_load((PROJECT_ROOT / "configs" / "threshold_yolov8s.yaml").read_text())
+b0_rel = thresh_cfg["models"]["B0"]["checkpoint"]
+b1_rel = thresh_cfg["models"]["B1"]["checkpoint"]
+b0_ckpt = PROJECT_ROOT / b0_rel
+b1_ckpt = PROJECT_ROOT / b1_rel
 
 # Danh sách các file cấu hình và dữ liệu
 REQUIRED_FILES = [
@@ -48,8 +54,8 @@ REQUIRED_FILES = [
     PROJECT_ROOT / "data" / "splits" / "val.txt",
     PROJECT_ROOT / "data" / "splits" / "train.txt",
     PROJECT_ROOT / "data" / "data.yaml",
-    PROJECT_ROOT / "runs" / "B0_yolov8s_100ep_batch16" / "weights" / "best.pt",
-    PROJECT_ROOT / "runs" / "B1_yolov8s_p2_100ep" / "weights" / "best.pt",
+    b0_ckpt,
+    b1_ckpt,
     PROJECT_ROOT / "evaluation" / "B0_yolov8s" / "test_eval_split.txt",
     PROJECT_ROOT / "evaluation" / "B0_yolov8s" / "test_metrics.json",
 ]
@@ -66,10 +72,8 @@ def md5sum(path: Path) -> str:
     return hashlib.md5(path.read_bytes()).hexdigest()
 
 # Kiểm tra tính khớp nối với configs/threshold_yolov8s.yaml
-import yaml
-thresh_cfg = yaml.safe_load((PROJECT_ROOT / "configs" / "threshold_yolov8s.yaml").read_text())
-b0_hash = sha256sum(PROJECT_ROOT / "runs" / "B0_yolov8s_100ep_batch16" / "weights" / "best.pt")
-b1_hash = sha256sum(PROJECT_ROOT / "runs" / "B1_yolov8s_p2_100ep" / "weights" / "best.pt")
+b0_hash = sha256sum(b0_ckpt)
+b1_hash = sha256sum(b1_ckpt)
 
 assert b0_hash == thresh_cfg['models']['B0']['checkpoint_sha256'], "Hash B0 không khớp threshold_yolov8s.yaml!"
 assert b1_hash == thresh_cfg['models']['B1']['checkpoint_sha256'], "Hash B1 không khớp threshold_yolov8s.yaml!"
@@ -79,13 +83,13 @@ manifest = {
     "description": "Bundle đầy đủ cho thí nghiệm so sánh B0, B1, B2 và Proposed (YOLOv8s) trên Kaggle.",
     "checkpoints": {
         "B0_yolov8s": {
-            "path": "runs/B0_yolov8s_100ep_batch16/weights/best.pt",
+            "path": b0_rel,
             "sha256": b0_hash,
             "tau_critical": thresh_cfg['models']['B0']['tau_critical'],
             "tau_regular": thresh_cfg['models']['B0']['tau_regular'],
         },
         "B1_yolov8s_p2": {
-            "path": "runs/B1_yolov8s_p2_100ep/weights/best.pt",
+            "path": b1_rel,
             "sha256": b1_hash,
             "tau_critical": thresh_cfg['models']['B1']['tau_critical'],
             "tau_regular": thresh_cfg['models']['B1']['tau_regular'],

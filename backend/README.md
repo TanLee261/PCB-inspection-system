@@ -7,7 +7,7 @@ API dùng trực tiếp hai checkpoint **đã huấn luyện** từ `runs/`, xá
 | B0 (mặc định) | YOLOv8s B0 | 0.25 | 0.25 |
 | B1 | YOLOv8s-P2 B1 | 0.25 | 0.25 |
 | B2 | YOLOv8s B0 | 0.02 | 0.58 |
-| Proposed | YOLOv8s-P2 B1 | 0.01 | 0.57 |
+| Proposed | YOLOv8s-P2 B1 | 0.02 | 0.70 |
 
 Suy luận luôn lấy candidates với `conf=0.001`, `imgsz=1024`, NMS IoU `0.7`, `max_det=300`, sau đó lọc theo ngưỡng của cấu hình đã chọn. Tọa độ bbox tính trên ảnh gốc; không có tiling/SAHI. `PASS` chỉ có nghĩa không còn box vượt ngưỡng, không xác nhận PCB không có lỗi (dataset kiểm thử không có ảnh PCB bình thường).
 
@@ -20,7 +20,7 @@ python -m pip install -r requirements.txt
 uvicorn app:app --reload --port 8000
 ```
 
-Cần có `runs/B0_yolov8s_100ep_batch16/weights/best.pt`, `runs/B1_yolov8s_p2_100ep/weights/best.pt` và `configs/threshold_yolov8s.yaml` ở thư mục gốc dự án. `PCB_PROJECT_ROOT` có thể trỏ tới thư mục gốc khác, `PCB_DEVICE` mặc định `cpu` (máy Mac có thể dùng `mps`), `PCB_DEFAULT_PROFILE` mặc định `B0` và `PCB_CORS_ORIGINS` cấu hình origin frontend. Thiếu checkpoint hoặc sai SHA256 sẽ báo `ready: false` và request sử dụng model đó trả HTTP 503; không trả dự đoán giả.
+Cần có `runs/B0_yolov8s_100ep_batch16/weights/best.pt`, `runs/B1_yolov8s_p2_100ep_batch16/weights/best.pt` và `configs/threshold_yolov8s.yaml` ở thư mục gốc dự án. `PCB_PROJECT_ROOT` có thể trỏ tới thư mục gốc khác, `PCB_DEVICE` mặc định `cpu` (máy Mac có thể dùng `mps`), `PCB_DEFAULT_PROFILE` mặc định `B0` và `PCB_CORS_ORIGINS` cấu hình origin frontend. Thiếu checkpoint hoặc sai SHA256 sẽ báo `ready: false` và request sử dụng model đó trả HTTP 503; không trả dự đoán giả.
 
 ## Docker Compose
 
