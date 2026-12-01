@@ -7,8 +7,9 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      # Hai checkpoint B0/B1 được tham chiếu từ threshold_yolov8s.yaml
+      # Hai checkpoint B0/B1 và cấu hình ngưỡng được mount trực tiếp từ thư mục gốc
       - ./runs:/app/runs:ro
+      - ./configs:/app/configs:ro
       - ./backend/results:/app/results
     environment:
       - PCB_DEVICE=cpu

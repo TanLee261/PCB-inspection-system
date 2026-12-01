@@ -1,0 +1,37 @@
+{
+  "created_at_utc": "2026-11-05T08:02:29.301213+00:00",
+  "script": "scripts/27_deeppcb_external_test.py",
+  "evaluation_type": "external_zero_shot",
+  "dataset": "DeepPCB test split (640\u00d7640 near-binary derivative)",
+  "images": 150,
+  "total_gt_boxes_evaluated": 848,
+  "ignored_pinhole_boxes": 136,
+  "fine_tuning": false,
+  "threshold_reselection": false,
+  "imgsz": 1024,
+  "raw_conf": 0.001,
+  "nms_iou": 0.7,
+  "matching_iou": 0.5,
+  "ignore_overlap_iou": 0.5,
+  "evaluated_target_ids": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "critical_ids": [
+    2,
+    3
+  ],
+  "checkpoint_sha256": {
+    "B0": "2b0ec7abf64a4dd976cf10a17c809f017cd42d175ec6ff5e5258b902351afc64",
+    "B1": "3b6d9284dba3fb9bc1475ea76f13caa63a45aa02a31b18dc29e35452d5158a80"
+  },
+  "external_manifest_sha256": "2a0ce3a159c16686af5e8f82e82e6a4abd552d5e345f8c80767e2b54b4bcc110",
+  "notes": [
+    "Missing_hole (id=0) kh\u00f4ng c\u00f3 class t\u01b0\u01a1ng \u1ee9ng trong DeepPCB \u2192 lo\u1ea1i kh\u1ecfi \u0111\u00e1nh gi\u00e1.",
+    "pin-hole (DeepPCB class 6) \u2192 ignore region: predictions \u0111\u00e8 l\u00ean kh\u00f4ng t\u00ednh FP.",
+    "Boxes trong DeepPCB \u1ea3nh 640\u00d7640 (near-binary), r\u1ea5t kh\u00e1c domain PKU-Market-PCB."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "created_at_utc": "2026-11-05T02:56:38.165010+00:00",
+  "evaluation_type": "external_zero_shot",
+  "dataset": "provided preprocessed DeepPCB test split",
+  "source_variant": "640x640 near-binary derivative; no original template/test pairs present",
+  "images": 150,
+  "known_gt_boxes": 848,
+  "ignored_pinhole_boxes": 136,
+  "fine_tuning": false,
+  "threshold_reselection": false,
+  "imgsz": 1024,
+  "prediction_min_conf": 0.001,
+  "default_conf": 0.25,
+  "nms_iou": 0.7,
+  "matching_iou": 0.5,
+  "ignore_overlap_iou": 0.5,
+  "evaluated_target_ids": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "excluded_target_id": 0,
+  "checkpoint_sha256": {
+    "B0": "2b0ec7abf64a4dd976cf10a17c809f017cd42d175ec6ff5e5258b902351afc64",
+    "B1": "3b6d9284dba3fb9bc1475ea76f13caa63a45aa02a31b18dc29e35452d5158a80"
+  },
+  "external_test_sha256": "2a0ce3a159c16686af5e8f82e82e6a4abd552d5e345f8c80767e2b54b4bcc110",
+  "notes": [
+    "Missing_hole is outside the shared label space.",
+    "Predictions overlapping pin-hole ignore regions are not counted as FP.",
+    "All 150 images contain known-class GT; clean-to-DEFECTIVE is N/A.",
+    "Images are 640x640 near-binary derivatives; original DeepPCB template/test pairs are absent."
+  ]
+}

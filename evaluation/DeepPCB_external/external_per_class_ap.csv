@@ -1,0 +1,11 @@
+model,class,AP50,AP50_95
+B0,Mouse_bite,0.00013896126454750738,4.0220273954283776e-05
+B0,Open_circuit,0.0,0.0
+B0,Short,0.0,0.0
+B0,Spur,0.0,0.0
+B0,Spurious_copper,0.0,0.0
+B1,Mouse_bite,0.0,0.0
+B1,Open_circuit,0.0,0.0
+B1,Short,0.0,0.0
+B1,Spur,0.0,0.0
+B1,Spurious_copper,0.0,0.0

@@ -1,0 +1,5 @@
+configuration,model,tau_critical,tau_regular,precision,recall,F1,F2,critical_recall,critical_FN_rate,R_small,R_medium,R_large,defective_to_PASS_rate,clean_to_DEFECTIVE_rate,test_images,GT_boxes,mAP50,mAP50_95
+B0,B0,0.25,0.25,0.0,0.0,0,0,0.0,1.0,0.0,0.0,,0.9666666666666667,,150,848,2.7792252909501475e-05,8.044054790856756e-06
+B1,B1,0.25,0.25,0.0,0.0,0,0,0.0,1.0,0.0,0.0,,1.0,,150,848,0.0,0.0
+B2,B0,0.02,0.58,0.0,0.0,0,0,0.0,1.0,0.0,0.0,,0.92,,150,848,2.7792252909501475e-05,8.044054790856756e-06
+Proposed,B1,0.01,0.57,0.0,0.0,0,0,0.0,1.0,0.0,0.0,,0.9933333333333333,,150,848,0.0,0.0

@@ -1,0 +1,15 @@
+{
+  "positive_control_recall_conf025": 0.88,
+  "candidate_mean": {
+    "B0": 8.846666666666666,
+    "B1": 1.52
+  },
+  "class_agnostic_recall_iou03": {
+    "B0": 0.1792452830188679,
+    "B1": 0.04481132075471698
+  },
+  "class_agnostic_recall_iou05": {
+    "B0": 0.13089622641509435,
+    "B1": 0.007075471698113208
+  }
+}
